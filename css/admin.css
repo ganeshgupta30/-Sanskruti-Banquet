@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Sanskruti Banquet — Admin Portal Styles
+   ========================================================================== */
+
+.admin-body {
+  background: var(--color-cream);
+  min-height: 100vh;
+}
+
+.admin-topbar {
+  background: var(--color-brown-deep);
+  color: var(--color-ivory);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-user-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 999px;
+}
+
+.admin-btn-sm {
+  padding: 0.52rem 1rem;
+  font-size: 0.82rem;
+}
+
+.admin-main {
+  padding-block: 2.5rem 4rem;
+}
+
+.admin-login-wrap {
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  padding-top: 2rem;
+}
+
+.admin-login-card {
+  width: min(100%, 460px);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-card span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-brown-muted);
+  margin-bottom: 0.35rem;
+}
+
+.stat-card strong {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-brown-deep);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-toast {
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: rgba(47, 107, 72, 0.12);
+  border: 1px solid rgba(47, 107, 72, 0.35);
+  color: var(--color-success);
+}
+
+.admin-toast--error {
+  background: rgba(166, 58, 58, 0.12);
+  border-color: rgba(166, 58, 58, 0.35);
+  color: var(--color-error);
+}
+
+.admin-panel {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-beige);
+}
+
+.panel-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+}
+
+.panel-header p {
+  font-size: 0.9rem;
+  color: var(--color-brown-muted);
+}
+
+.panel-controls {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.panel-controls select {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-beige-dark);
+  background: var(--color-white);
+}
+
+.admin-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.record-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.record-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.record-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--color-brown-mid);
+}
+
+.record-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-beige);
+}
+
+.record-card__actions input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-beige-dark);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-badge--PENDING,
+.status-badge--NEW {
+  background: rgba(197, 160, 89, 0.2);
+  color: var(--color-gold-dark);
+}
+
+.status-badge--CONFIRMED,
+.status-badge--RESOLVED,
+.status-badge--COMPLETED {
+  background: rgba(47, 107, 72, 0.16);
+  color: var(--color-success);
+}
+
+.status-badge--IN_PROGRESS {
+  background: rgba(74, 53, 41, 0.12);
+  color: var(--color-brown-mid);
+}
+
+.status-badge--CANCELLED {
+  background: rgba(166, 58, 58, 0.14);
+  color: var(--color-error);
+}
+
+.admin-split-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.admin-subcard {
+  background: var(--color-cream);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.admin-subcard h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.admin-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.admin-gallery-thumb {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-beige);
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--color-error);
+  border: 1px solid rgba(166, 58, 58, 0.45);
+}
+
+.btn--danger:hover {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-brown-muted);
+  background: var(--color-cream);
+  border: 1px dashed var(--color-beige-dark);
+  border-radius: var(--radius-md);
+}

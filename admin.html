@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Sanskruti Banquet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container admin-topbar__inner">
+      <a href="index.html" class="brand" aria-label="Sanskruti Banquet Website">
+        <span class="brand__name">SANSKRUTI BANQUET</span>
+        <span class="brand__sub">Admin Management Portal</span>
+      </a>
+      <div class="admin-topbar__actions">
+        <span class="admin-user-pill" id="adminUserLabel" hidden></span>
+        <a href="index.html" class="btn btn--outline-light admin-btn-sm">View Website</a>
+        <button id="logoutBtn" class="btn btn--gold admin-btn-sm" type="button" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Login Gate -->
+    <section id="loginView" class="admin-login-wrap">
+      <div class="form-card admin-login-card">
+        <span class="eyebrow">Restricted Access</span>
+        <h1 class="section-title" style="font-size: 2.2rem;">Admin Sign In</h1>
+        <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+          Sign in with your Sanskruti Banquet administrator account to manage bookings, venue
+          visits, menus, packages, and gallery items.
+        </p>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group form-group--full">
+              <label for="loginUsername">Username *</label>
+              <input type="text" id="loginUsername" autocomplete="username" placeholder="admin" required />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="loginPassword">Password *</label>
+              <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter admin password" required />
+            </div>
+          </div>
+          <div style="margin-top: 1.35rem;">
+            <button type="submit" class="btn btn--gold" style="width: 100%;">Sign In to Dashboard</button>
+          </div>
+          <div class="form-status" id="loginStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <section id="dashboardView" class="container admin-workspace" hidden>
+      <!-- Summary KPI Strip -->
+      <div class="admin-stats" id="adminStats">
+        <div class="stat-card">
+          <span>Pending Bookings</span>
+          <strong id="statBookings">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Pending Visits</span>
+          <strong id="statAppointments">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>New Enquiries</span>
+          <strong id="statContacts">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Menu Items</span>
+          <strong id="statMenu">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Packages</span>
+          <strong id="statPackages">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Gallery Items</span>
+          <strong id="statGallery">0</strong>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs" id="adminTabs" role="tablist">
+        <button class="filter-btn active" data-tab="bookings" type="button">Bookings</button>
+        <button class="filter-btn" data-tab="appointments" type="button">Visits</button>
+        <button class="filter-btn" data-tab="contacts" type="button">Contacts</button>
+        <button class="filter-btn" data-tab="menu" type="button">Food Menu</button>
+        <button class="filter-btn" data-tab="packages" type="button">Packages</button>
+        <button class="filter-btn" data-tab="gallery" type="button">Gallery</button>
+      </div>
+
+      <div class="admin-toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+
+      <!-- 1. Bookings Panel -->
+      <section class="admin-panel" data-panel="bookings">
+        <div class="panel-header">
+          <div>
+            <h2>Booking Enquiries</h2>
+            <p>Review customer event enquiries, prevent date conflicts, and update confirmation status.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="bookingStatusFilter" aria-label="Filter bookings by status">
+              <option value="">All Statuses</option>
+              <option value="PENDING">PENDING</option>
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="COMPLETED">COMPLETED</option>
+              <option value="CANCELLED">CANCELLED</option>
+            </select>
+            <button class="btn btn--outline admin-btn-sm" id="refreshBookingsBtn" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap" id="bookingsList"></div>
+      </section>
+
+      <!-- 2. Appointments Panel -->
+      <section class="admin-panel" data-panel="appointments" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Venue Visit Appointments</h2>
+            <p>Confirm or reschedule walkthrough appointments requested by prospective clients.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="appointmentStatusFilter" aria-label="Filter appointments by status">
+              <option value="">All Statuses</option>
+              <option value="PENDING">PENDING</option>
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="COMPLETED">COMPLETED</option>
+              <option value="CANCELLED">CANCELLED</option>
+            </select>
+            <button class="btn btn--outline admin-btn-sm" id="refreshAppointmentsBtn" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap" id="appointmentsList"></div>
+      </section>
+
+      <!-- 3. Contacts Panel -->
+      <section class="admin-panel" data-panel="contacts" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Contact Enquiries</h2>
+            <p>Track general questions submitted from the website contact section.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="contactStatusFilter" aria-label="Filter contacts by status">
+              <option value="">All Statuses</option>
+              <option value="NEW">NEW</option>
+              <option value="IN_PROGRESS">IN_PROGRESS</option>
+              <option value="RESOLVED">RESOLVED</option>
+            </select>
+            <button class="btn btn--outline admin-btn-sm" id="refreshContactsBtn" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap" id="contactsList"></div>
+      </section>
+
+      <!-- 4. Menu Panel -->
+      <section class="admin-panel" data-panel="menu" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Food Menu Management</h2>
+            <p>Add categories and dishes displayed in the Culinary Showcase.</p>
+          </div>
+        </div>
+        <div class="admin-split-forms">
+          <form id="categoryCreateForm" class="admin-subcard">
+            <h3>Add Category</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="catName">Category Name *</label>
+                <input type="text" id="catName" placeholder="e.g. Live Counters" required />
+              </div>
+              <div class="form-group">
+                <label for="catOrder">Display Order</label>
+                <input type="number" id="catOrder" value="7" min="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn--gold admin-btn-sm" style="margin-top: 0.9rem;">Create Category</button>
+          </form>
+
+          <form id="menuItemCreateForm" class="admin-subcard">
+            <h3>Add Menu Item</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="itemCategory">Category *</label>
+                <select id="itemCategory" required></select>
+              </div>
+              <div class="form-group">
+                <label for="itemName">Dish Name *</label>
+                <input type="text" id="itemName" placeholder="e.g. Dal Makhani" required />
+              </div>
+              <div class="form-group">
+                <label for="itemTag">Tag</label>
+                <input type="text" id="itemTag" placeholder="e.g. Chef Special" value="Chef Special" />
+              </div>
+              <div class="form-group">
+                <label for="itemDesc">Description *</label>
+                <input type="text" id="itemDesc" placeholder="Short description of dish" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn--gold admin-btn-sm" style="margin-top: 0.9rem;">Add Dish</button>
+          </form>
+        </div>
+        <div id="menuAdminList" style="margin-top: 1.5rem;"></div>
+      </section>
+
+      <!-- 5. Packages Panel -->
+      <section class="admin-panel" data-panel="packages" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Event Packages</h2>
+            <p>Create or remove event package tiers and inclusions.</p>
+          </div>
+        </div>
+        <form id="packageCreateForm" class="admin-subcard">
+          <h3>Add New Package</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pkgName">Package Name *</label>
+              <input type="text" id="pkgName" placeholder="e.g. Grand Sangeet Night" required />
+            </div>
+            <div class="form-group">
+              <label for="pkgPriceLabel">Price Label *</label>
+              <input type="text" id="pkgPriceLabel" placeholder="e.g. ₹950 / plate (Indicative)" required />
+            </div>
+            <div class="form-group">
+              <label for="pkgGuests">Guest Range *</label>
+              <input type="text" id="pkgGuests" placeholder="e.g. 120 – 220 Guests" required />
+            </div>
+            <div class="form-group">
+              <label for="pkgOrder">Display Order</label>
+              <input type="number" id="pkgOrder" value="4" min="0" />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="pkgInclusions">Inclusions (one per line) *</label>
+              <textarea id="pkgInclusions" rows="3" placeholder="Welcome drinks & 3 starters&#10;Custom floral stage decor&#10;Full dining service" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="pkgFeatured" /> Highlight as Featured Package
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--gold admin-btn-sm" style="margin-top: 0.9rem;">Save Package</button>
+        </form>
+        <div id="packagesAdminList" class="admin-cards-grid" style="margin-top: 1.5rem;"></div>
+      </section>
+
+      <!-- 6. Gallery Panel -->
+      <section class="admin-panel" data-panel="gallery" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Venue Gallery</h2>
+            <p>Manage venue gallery cards and image paths displayed on the homepage.</p>
+          </div>
+        </div>
+        <form id="galleryCreateForm" class="admin-subcard">
+          <h3>Add Gallery Item</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="galSlug">Slug (unique) *</label>
+              <input type="text" id="galSlug" placeholder="e.g. foyer-welcome" required />
+            </div>
+            <div class="form-group">
+              <label for="galCategory">Category *</label>
+              <input type="text" id="galCategory" placeholder="e.g. Decoration" required />
+            </div>
+            <div class="form-group">
+              <label for="galTitle">Title *</label>
+              <input type="text" id="galTitle" placeholder="e.g. Entrance Foyer Styling" required />
+            </div>
+            <div class="form-group">
+              <label for="galImagePath">Image Path *</label>
+              <input type="text" id="galImagePath" placeholder="e.g. images/facade.jpg" required />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="galDescription">Description *</label>
+              <input type="text" id="galDescription" placeholder="Describe the space or setup" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn--gold admin-btn-sm" style="margin-top: 0.9rem;">Add Gallery Card</button>
+        </form>
+        <div id="galleryAdminList" class="admin-cards-grid" style="margin-top: 1.5rem;"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

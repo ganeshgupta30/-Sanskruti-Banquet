@@ -1,6 +1,7 @@
 package com.sanskrutibanquet.service;
 
 import com.sanskrutibanquet.dto.PagedResponse;
+import com.sanskrutibanquet.dto.booking.AvailabilityResponse;
 import com.sanskrutibanquet.dto.booking.BookingCreateRequest;
 import com.sanskrutibanquet.dto.booking.BookingResponse;
 import com.sanskrutibanquet.dto.booking.BookingStatusUpdateRequest;
@@ -16,6 +17,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
 
 @Service
 public class BookingService {
@@ -53,6 +56,22 @@ public class BookingService {
         }
 
         return toResponse(bookingRepository.save(booking));
+    }
+
+    @Transactional(readOnly = true)
+    public AvailabilityResponse checkDateAvailability(LocalDate date) {
+        if (date.isBefore(LocalDate.now())) {
+            return new AvailabilityResponse(date, false, "Please choose an upcoming date.");
+        }
+        boolean booked = bookingRepository.existsByPreferredDateAndStatus(date, BookingStatus.CONFIRMED);
+        if (booked) {
+            return new AvailabilityResponse(
+                    date,
+                    false,
+                    "This date already has a confirmed booking. Please try another date or call +91 98200 38072."
+            );
+        }
+        return new AvailabilityResponse(date, true, "Date is currently open for booking enquiries.");
     }
 
     @Transactional(readOnly = true)

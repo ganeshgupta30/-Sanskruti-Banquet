@@ -1,6 +1,6 @@
 # Sanskruti Banquet — Spring Boot 3 Backend
 
-RESTful backend for **Sanskruti Banquet** (Malad East, Mumbai) built with **Java 21**, **Spring Boot 3.4**, **Spring Data JPA / Hibernate**, **Spring Security + JWT**, and **PostgreSQL 18**.
+RESTful backend for **Sanskruti Banquet** (Malad East, Mumbai) built with **Java 21**, **Spring Boot 3.4**, **Spring Data JPA / Hibernate**, **Spring Security + JWT**, and **Supabase PostgreSQL**.
 
 ## Architecture
 
@@ -16,31 +16,33 @@ backend/src/main/java/com/sanskrutibanquet/
 └── service/      # Transactional business logic
 ```
 
-## Database Setup (PostgreSQL)
+## Database Setup (Supabase Cloud PostgreSQL)
 
-1. Create the database in PostgreSQL:
-   ```sql
-   CREATE DATABASE sanskruti_banquet;
+The Supabase project (`sanskruti-banquet`, ref `tlzsrctyakbmzjpvcshr`, region `ap-south-1`) already has the PostgreSQL schema, foreign keys, indexes, RLS lockdown, and initial catalog data (`gallery_items`, `banquet_packages`, `menu_categories`, `menu_items`) applied.
+
+1. In your Supabase Dashboard (`https://supabase.com/dashboard/project/tlzsrctyakbmzjpvcshr`), click **Connect** and select **Session pooler** (port `5432`, IPv4 compatible).
+2. Set your environment variables (see `.env.example`):
+   - `DB_URL` (e.g. `jdbc:postgresql://aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require`)
+   - `DB_USERNAME` (`postgres.tlzsrctyakbmzjpvcshr`)
+   - `DB_PASSWORD` (your Supabase database password)
+   - `JWT_SECRET` (at least 32 characters)
+   - `ADMIN_PASSWORD` (password for initial `admin` account, hashed with BCrypt on first run)
+
+> **Why Session Pooler (`5432`) instead of Transaction Pooler (`6543`)?**
+> Hibernate uses server-side prepared statements by default, which require Session mode on port `5432`. If you ever use port `6543`, append `&prepareThreshold=0` to `DB_URL`.
+
+## Running Locally (Full-Stack Website + API)
+
+Spring Boot serves both the REST API (`/api/v1/*`) and the static website (`index.html`, `admin.html`) on `http://localhost:8080`.
+
+1. Copy `.env.example` to `.env` inside `backend/` and fill in your Supabase `DB_PASSWORD`, `JWT_SECRET`, and `ADMIN_PASSWORD`.
+2. Start the server with one command:
+   ```powershell
+   .\start-backend.ps1
    ```
-2. Copy `.env.example` to `.env` (or export environment variables):
-   - `DB_URL=jdbc:postgresql://localhost:5432/sanskruti_banquet`
-   - `DB_USERNAME=postgres`
-   - `DB_PASSWORD=<your-password>`
-   - `JWT_SECRET=<at-least-32-char-secret>`
-   - `ADMIN_PASSWORD=<initial-admin-password>`
-
-Hibernate creates/updates the schema automatically (`spring.jpa.hibernate.ddl-auto=update`), and `DataSeeder` populates the initial gallery, packages, menu categories/items, and bootstrap admin user if the tables are empty.
-
-## Running Locally
-
-```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5432/sanskruti_banquet"
-$env:DB_USERNAME="postgres"
-$env:DB_PASSWORD="your_postgres_password"
-$env:JWT_SECRET="your-super-secret-jwt-key-at-least-32-chars"
-$env:ADMIN_PASSWORD="ChangeMe@123"
-mvn spring-boot:run
-```
+3. Open:
+   - Public Website: `http://localhost:8080/`
+   - Admin Portal: `http://localhost:8080/admin.html`
 
 ## Running Tests
 

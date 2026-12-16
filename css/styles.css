@@ -1213,3 +1213,43 @@ ul {
     align-items: stretch;
   }
 }
+
+/* Dark-section quick contact form tweaks */
+.contact-form-card .form-group label {
+  color: var(--color-beige);
+}
+
+.contact-form-card .form-group input,
+.contact-form-card .form-group textarea {
+  background: rgba(253, 251, 247, 0.96);
+}
+
+.contact-form-card .field-error {
+  color: #ffb4b4;
+}
+
+.contact-form-card .form-status--pending {
+  background: rgba(47, 107, 72, 0.25);
+  border-color: rgba(114, 214, 155, 0.5);
+  color: #c9f7dc;
+}
+
+.contact-form-card .form-status--error {
+  background: rgba(166, 58, 58, 0.25);
+  border-color: rgba(255, 160, 160, 0.5);
+  color: #ffd0d0;
+}
+
+.availability-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-height: 1rem;
+}
+
+.availability-hint--ok {
+  color: var(--color-success);
+}
+
+.availability-hint--busy {
+  color: var(--color-error);
+}

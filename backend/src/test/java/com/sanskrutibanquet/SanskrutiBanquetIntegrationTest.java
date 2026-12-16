@@ -52,6 +52,12 @@ class SanskrutiBanquetIntegrationTest {
         mockMvc.perform(get("/api/v1/gallery"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data", hasSize(5)));
+
+        mockMvc.perform(get("/index.html"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/admin.html"))
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -170,8 +176,12 @@ class SanskrutiBanquetIntegrationTest {
                 .andExpect(jsonPath("$.data.username").value("admin"))
                 .andExpect(jsonPath("$.data.role").value("ROLE_ADMIN"));
 
-        // 4. Create booking, confirm it, and verify date conflict protection
+        // 4. Create booking, check availability before/after confirmation
         String eventDate = LocalDate.now().plusDays(30).toString();
+        mockMvc.perform(get("/api/v1/bookings/availability").param("date", eventDate))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.available").value(true));
+
         String bookingJson = """
                 {
                   "customerName": "Neha Joshi",
@@ -199,6 +209,10 @@ class SanskrutiBanquetIntegrationTest {
                         .content("{\"status\":\"CONFIRMED\",\"adminNotes\":\"Advance received\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("CONFIRMED"));
+
+        mockMvc.perform(get("/api/v1/bookings/availability").param("date", eventDate))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.available").value(false));
 
         // 5. Create & delete a gallery item as admin
         String galleryPayload = """

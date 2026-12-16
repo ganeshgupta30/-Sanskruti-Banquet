@@ -72,7 +72,15 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/appointments").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/contacts").permitAll()
                         .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/admin.html",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/favicon.ico",
                                 "/api/v1/health",
+                                "/api/v1/bookings/availability",
                                 "/api/v1/menu/**",
                                 "/api/v1/packages/**",
                                 "/api/v1/gallery/**"
@@ -105,10 +113,10 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(allowedOrigins);
+        config.setAllowedOriginPatterns(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-        config.setAllowCredentials(true);
+        config.setAllowCredentials(false);
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

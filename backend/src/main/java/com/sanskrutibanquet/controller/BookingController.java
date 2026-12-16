@@ -2,6 +2,7 @@ package com.sanskrutibanquet.controller;
 
 import com.sanskrutibanquet.dto.ApiResponse;
 import com.sanskrutibanquet.dto.PagedResponse;
+import com.sanskrutibanquet.dto.booking.AvailabilityResponse;
 import com.sanskrutibanquet.dto.booking.BookingCreateRequest;
 import com.sanskrutibanquet.dto.booking.BookingResponse;
 import com.sanskrutibanquet.dto.booking.BookingStatusUpdateRequest;
@@ -12,6 +13,7 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -25,6 +27,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+
 @RestController
 @RequestMapping("/api/v1/bookings")
 public class BookingController {
@@ -33,6 +37,13 @@ public class BookingController {
 
     public BookingController(BookingService bookingService) {
         this.bookingService = bookingService;
+    }
+
+    @GetMapping("/availability")
+    public ResponseEntity<ApiResponse<AvailabilityResponse>> checkAvailability(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+    ) {
+        return ResponseEntity.ok(ApiResponse.ok(bookingService.checkDateAvailability(date)));
     }
 
     @PostMapping

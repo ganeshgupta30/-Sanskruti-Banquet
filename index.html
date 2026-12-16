@@ -333,6 +333,7 @@
               <div class="form-group">
                 <label for="bookDate">Preferred Date *</label>
                 <input type="date" id="bookDate" name="preferredDate" required />
+                <span class="availability-hint" id="dateAvailabilityHint" aria-live="polite"></span>
                 <span class="field-error" data-error-for="bookDate"></span>
               </div>
 
@@ -502,6 +503,49 @@
             ></iframe>
           </div>
         </div>
+
+        <!-- Quick Contact Message -->
+        <div class="contact-card contact-form-card reveal" style="margin-top: 2.25rem;">
+          <div>
+            <span class="eyebrow">General Enquiry</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--color-ivory);">
+              Send a Quick Message
+            </h3>
+          </div>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="contactName">Your Name *</label>
+                <input type="text" id="contactName" placeholder="Full name" required />
+                <span class="field-error" data-error-for="contactName"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactPhone">Mobile Number *</label>
+                <input type="tel" id="contactPhone" placeholder="10-digit mobile number" required />
+                <span class="field-error" data-error-for="contactPhone"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" placeholder="you@example.com (optional)" />
+                <span class="field-error" data-error-for="contactEmail"></span>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject *</label>
+                <input type="text" id="contactSubject" placeholder="e.g. Custom catering query" required />
+                <span class="field-error" data-error-for="contactSubject"></span>
+              </div>
+              <div class="form-group form-group--full">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="3" placeholder="How can we help you plan your event?" required></textarea>
+                <span class="field-error" data-error-for="contactMessage"></span>
+              </div>
+            </div>
+            <div style="margin-top: 1.2rem;">
+              <button type="submit" class="btn btn--gold">Send Message</button>
+            </div>
+            <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -512,7 +556,10 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p>&copy; <span id="currentYear"></span> Sanskruti Banquet, Malad East, Mumbai. All rights reserved.</p>
-      <p>Kedarmal Road, Shri. B. L. Murarka Marg, Mumbai 400097 &middot; +91 98200 38072</p>
+      <p>
+        Kedarmal Road, Shri. B. L. Murarka Marg, Mumbai 400097 &middot; +91 98200 38072 &middot;
+        <a href="admin.html" style="color: var(--color-gold-light); text-decoration: underline;">Admin Portal</a>
+      </p>
     </div>
   </footer>
 
@@ -545,6 +592,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
